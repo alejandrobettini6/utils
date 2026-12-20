@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff4d8">
+    <meta name="description" content="Guardá artículos y tuits largos de X como PDF desde el navegador.">
+    <title>Artículos y tuits largos · utiles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <a class="back" href="./descargas.html"><span aria-hidden="true">←</span> Descargas</a>
+      <header class="tool-head">
+        <p class="tape tape-small">marcador violeta</p>
+        <h1>Artículos y tuits largos</h1>
+        <p class="lede">Pegá un link público y guardá todo el texto como PDF, listo para leer en el teléfono.</p>
+      </header>
+
+      <form class="panel" id="form">
+        <label class="field-top" for="link">Link de X</label>
+        <input id="link" class="text-input" type="url" inputmode="url" autocomplete="url" placeholder="https://x.com/usuario/status/…" required>
+        <p class="hint">Se aceptan links de artículos o tuits largos; todavía no de threads.</p>
+        <div class="actions">
+          <button type="submit" id="fetch" class="btn btn-primary">Buscar texto</button>
+        </div>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+
+      <section class="panel result" id="result" hidden>
+        <p class="file-meta" id="author"></p>
+        <p class="file-meta" id="post-dates"></p>
+        <h2 id="title"></h2>
+        <div class="article-preview" id="article-preview"></div>
+        <div class="actions">
+          <button type="button" id="download" class="btn btn-pink">Descargar PDF</button>
+        </div>
+        <p class="hint">El PDF contiene el texto completo que X devuelve para esta publicación.</p>
+      </section>
+
+      <aside class="download-dock" id="download-dock" aria-label="Descarga del artículo" hidden>
+        <button type="button" id="sticky-download" class="btn btn-pink">Descargar PDF</button>
+        <div class="download-progress" id="download-progress" hidden>
+          <p id="progress-label">Preparando el PDF…</p>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Progreso de armado del PDF" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+        </div>
+        <button type="button" id="close-dock" class="dock-close" aria-label="Cerrar botón de descarga">×</button>
+      </aside>
+
+      <noscript><p class="note">Necesitás JavaScript para preparar el PDF.</p></noscript>
+    </div>
+    <script src="./vendor/pdf-lib.js"></script>
+    <script type="module" src="./articulos-twitter.js"></script>
+  </body>
+</html>
