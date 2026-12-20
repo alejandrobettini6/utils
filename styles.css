@@ -1154,6 +1154,89 @@ input[type="number"] {
   color: var(--muted);
 }
 
+.article-preview {
+  max-height: 62vh;
+  overflow: auto;
+  padding: 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.page:has(#download-dock:not([hidden])) {
+  padding-bottom: 6rem;
+}
+
+.download-dock {
+  position: fixed;
+  z-index: 1000;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.7rem max(1rem, calc((100vw - 660px) / 2)) calc(0.7rem + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--ink);
+  background: rgba(255, 253, 248, 0.97);
+  box-shadow: 0 -5px 18px rgba(36, 28, 22, 0.15);
+  backdrop-filter: blur(12px);
+}
+
+.download-dock[hidden],
+.download-progress[hidden] {
+  display: none;
+}
+
+.download-dock > .btn {
+  width: 100%;
+  min-height: 46px;
+}
+
+.dock-close {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 1.6rem/1 Nunito, sans-serif;
+  cursor: pointer;
+}
+
+.download-progress {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.download-progress p {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pink);
+  transition: width 120ms linear;
+}
+
 .modes {
   display: grid;
   gap: 0.75rem;
