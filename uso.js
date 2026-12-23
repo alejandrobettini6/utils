@@ -115,6 +115,12 @@ export const herramientas = {
     href: "./twitter.html",
     grupo: "descargas",
   },
+  "articulos-twitter": {
+    nombre: "Artículos y tuits largos",
+    texto: "Guardá artículos de X o tuits largos como PDF.",
+    href: "./articulos-twitter.html",
+    grupo: "descargas",
+  },
   youtube: {
     nombre: "YouTube",
     texto: "Pegá el link y bajá o compartí el video.",
